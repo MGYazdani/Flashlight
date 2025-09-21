@@ -8,6 +8,10 @@ import com.facebook.react.ReactNativeApplicationEntryPoint.loadReactNative
 import com.facebook.react.ReactNativeHost
 import com.facebook.react.ReactPackage
 import com.facebook.react.defaults.DefaultReactHost.getDefaultReactHost
+import com.flashlight.FlashlightModule
+import com.facebook.react.bridge.NativeModule
+import com.facebook.react.bridge.ReactApplicationContext
+import com.facebook.react.uimanager.ViewManager
 import com.facebook.react.defaults.DefaultReactNativeHost
 
 class MainApplication : Application(), ReactApplication {
@@ -15,10 +19,18 @@ class MainApplication : Application(), ReactApplication {
   override val reactNativeHost: ReactNativeHost =
       object : DefaultReactNativeHost(this) {
         override fun getPackages(): List<ReactPackage> =
-            PackageList(this).packages.apply {
-              // Packages that cannot be autolinked yet can be added manually here, for example:
-              // add(MyReactNativePackage())
+        PackageList(this).packages.apply {
+        // Add custom package manually
+        add(object : ReactPackage {
+            override fun createNativeModules(reactContext: ReactApplicationContext): List<NativeModule> {
+                return listOf(FlashlightModule(reactContext))
             }
+
+            override fun createViewManagers(reactContext: ReactApplicationContext): List<ViewManager<*, *>> {
+                return emptyList()
+            }
+        })
+    }
 
         override fun getJSMainModuleName(): String = "index"
 
